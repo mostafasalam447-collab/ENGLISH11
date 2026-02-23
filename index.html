@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المصطلحات الطبية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f8f9fc;
+    --surface: #ffffff;
+    --surface2: #f1f5f9;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --text-muted: #64748b;
+
+    --c1: #e11d48; /* cardiovascular - red */
+    --c1-light: #fff1f2;
+    --c2: #0284c7; /* respiratory - blue */
+    --c2-light: #e0f2fe;
+    --c3: #16a34a; /* digestive structure - green */
+    --c3-light: #dcfce7;
+    --c4: #dc2626; /* digestive diseases - red-orange */
+    --c4-light: #fee2e2;
+    --c5: #7c3aed; /* blood tests - purple */
+    --c5-light: #ede9fe;
+    --c6: #0891b2; /* urinary - cyan */
+    --c6-light: #cffafe;
+    --c7: #d97706; /* endocrine - amber */
+    --c7-light: #fef3c7;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0f172a 100%);
+    padding: 56px 24px 44px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '🫀';
+    position: absolute;
+    font-size: 200px;
+    opacity: 0.04;
+    top: -30px; left: -30px;
+    line-height: 1;
+  }
+  .hero::after {
+    content: '🫁';
+    position: absolute;
+    font-size: 200px;
+    opacity: 0.04;
+    bottom: -40px; right: -20px;
+    line-height: 1;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #93c5fd;
+    font-size: 0.78rem;
+    padding: 5px 18px;
+    border-radius: 50px;
+    margin-bottom: 18px;
+    letter-spacing: 2px;
+  }
+
+  .hero h1 {
+    font-family: 'Tajawal', sans-serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 900;
+    color: white;
+    margin-bottom: 10px;
+  }
+
+  .hero h1 span {
+    background: linear-gradient(90deg, #f87171, #60a5fa, #34d399);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero p {
+    color: #94a3b8;
+    font-size: 1rem;
+    max-width: 550px;
+    margin: 0 auto 28px;
+  }
+
+  .team {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .team-card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 10px;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s;
+  }
+
+  .team-card:hover {
+    background: rgba(255,255,255,0.14);
+    transform: translateY(-2px);
+  }
+
+  .avatar {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; font-weight: 700; color: white;
+    flex-shrink: 0;
+  }
+
+  .team-card .name { font-size: 0.85rem; font-weight: 600; color: #e2e8f0; }
+  .team-card .role { font-size: 0.72rem; color: #94a3b8; }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 16px 24px;
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .stat strong { color: var(--text); font-size: 1rem; }
+
+  /* SEARCH */
+  .search-wrap {
+    max-width: 700px;
+    margin: 32px auto 0;
+    padding: 0 20px;
+  }
+
+  .search-box {
+    position: relative;
+  }
+
+  .search-box input {
+    width: 100%;
+    padding: 14px 50px 14px 20px;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1rem;
+    background: white;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+    direction: rtl;
+  }
+
+  .search-box input:focus { border-color: #3b82f6; }
+  .search-box input::placeholder { color: var(--text-muted); }
+
+  .search-icon {
+    position: absolute;
+    left: 16px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.2rem;
+    pointer-events: none;
+  }
+
+  /* NAV TABS */
+  .nav-tabs {
+    max-width: 960px;
+    margin: 24px auto 0;
+    padding: 0 20px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .tab-btn {
+    padding: 8px 16px;
+    border-radius: 50px;
+    border: 2px solid var(--border);
+    background: white;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .tab-btn:hover, .tab-btn.active {
+    color: white;
+    border-color: transparent;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+
+  .tab-btn[data-section="all"] { --tc: #475569; }
+  .tab-btn[data-section="1"]   { --tc: var(--c1); }
+  .tab-btn[data-section="2"]   { --tc: var(--c2); }
+  .tab-btn[data-section="3"]   { --tc: var(--c3); }
+  .tab-btn[data-section="4"]   { --tc: var(--c4); }
+  .tab-btn[data-section="5"]   { --tc: var(--c5); }
+  .tab-btn[data-section="6"]   { --tc: var(--c6); }
+  .tab-btn[data-section="7"]   { --tc: var(--c7); }
+
+  .tab-btn:hover, .tab-btn.active {
+    background: var(--tc);
+  }
+
+  /* CONTENT */
+  .content {
+    max-width: 960px;
+    margin: 28px auto 60px;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  /* Section */
+  .med-section {
+    background: white;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .med-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .sec-header {
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .sec-icon {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+
+  .sec-header h2 {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 800;
+  }
+
+  .sec-header .sub {
+    font-size: 0.78rem;
+    margin-top: 2px;
+    opacity: 0.7;
+  }
+
+  .sec-count {
+    margin-right: auto;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  /* Terms grid */
+  .terms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border-top: 1px solid var(--border);
+  }
+
+  .term-card {
+    background: white;
+    padding: 14px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: background 0.15s;
+    cursor: default;
+  }
+
+  .term-card:hover {
+    background: var(--bg);
+  }
+
+  .term-en {
+    font-size: 0.95rem;
+    font-weight: 700;
+    direction: ltr;
+    text-align: right;
+  }
+
+  .term-ar {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  /* hidden */
+  .term-card.hidden { display: none; }
+  .med-section.hidden { display: none; }
+
+  /* No results */
+  .no-results {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+    display: none;
+  }
+
+  .no-results.show { display: block; }
+
+  /* Section colors */
+  .s1 .sec-header { background: var(--c1-light); color: var(--c1); }
+  .s1 .sec-icon   { background: var(--c1); color: white; }
+  .s1 .sec-count  { background: var(--c1-light); color: var(--c1); }
+  .s1 .term-en    { color: var(--c1); }
+
+  .s2 .sec-header { background: var(--c2-light); color: var(--c2); }
+  .s2 .sec-icon   { background: var(--c2); color: white; }
+  .s2 .sec-count  { background: var(--c2-light); color: var(--c2); }
+  .s2 .term-en    { color: var(--c2); }
+
+  .s3 .sec-header { background: var(--c3-light); color: var(--c3); }
+  .s3 .sec-icon   { background: var(--c3); color: white; }
+  .s3 .sec-count  { background: var(--c3-light); color: var(--c3); }
+  .s3 .term-en    { color: var(--c3); }
+
+  .s4 .sec-header { background: var(--c4-light); color: var(--c4); }
+  .s4 .sec-icon   { background: var(--c4); color: white; }
+  .s4 .sec-count  { background: var(--c4-light); color: var(--c4); }
+  .s4 .term-en    { color: var(--c4); }
+
+  .s5 .sec-header { background: var(--c5-light); color: var(--c5); }
+  .s5 .sec-icon   { background: var(--c5); color: white; }
+  .s5 .sec-count  { background: var(--c5-light); color: var(--c5); }
+  .s5 .term-en    { color: var(--c5); }
+
+  .s6 .sec-header { background: var(--c6-light); color: var(--c6); }
+  .s6 .sec-icon   { background: var(--c6); color: white; }
+  .s6 .sec-count  { background: var(--c6-light); color: var(--c6); }
+  .s6 .term-en    { color: var(--c6); }
+
+  .s7 .sec-header { background: var(--c7-light); color: var(--c7); }
+  .s7 .sec-icon   { background: var(--c7); color: white; }
+  .s7 .sec-count  { background: var(--c7-light); color: var(--c7); }
+  .s7 .term-en    { color: var(--c7); }
+
+  footer {
+    text-align: center;
+    padding: 28px;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    background: white;
+  }
+
+  footer span { color: #3b82f6; font-weight: 600; }
+
+  @media (max-width: 600px) {
+    .terms-grid { grid-template-columns: 1fr 1fr; }
+    .sec-header { padding: 16px 18px; }
+    .stats-bar { gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-badge">🏥 المصطلحات الطبية</div>
+  <h1>Medical <span>Terminology</span></h1>
+  <p>قاموس شامل للمصطلحات الطبية في أجهزة جسم الإنسان — عربي وإنجليزي</p>
+  <div class="team">
+    <div class="team-card">
+      <div class="avatar" style="background: linear-gradient(135deg,#e11d48,#f87171);">MS</div>
+      <div><div class="name">𝑴𝑶𝑺𝑻𝑨𝑭𝑨 𝑺𝑨𝑳𝑳𝑨𝑴</div><div class="role">مُعِدّ المحتوى</div></div>
+    </div>
+    <div class="team-card">
+      <div class="avatar" style="background: linear-gradient(135deg,#0284c7,#38bdf8);">NM</div>
+      <div><div class="name">𝑵𝑨𝑫𝑬𝑹 𝑴𝑶𝑯𝑨𝑴𝑬𝑫</div><div class="role">مُعِدّ المحتوى</div></div>
+    </div>
+    <div class="team-card">
+      <div class="avatar" style="background: linear-gradient(135deg,#16a34a,#4ade80);">MI</div>
+      <div><div class="name">𝑴𝒆𝒏𝒏𝒂𝒂𝒍𝒍𝒂𝒉 𝑰𝒔𝒎𝒂𝒊𝒍</div><div class="role">مُعِدّ المحتوى</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat">📚 <strong>7</strong> أجهزة</div>
+  <div class="stat">🔤 <strong>141</strong> مصطلح</div>
+  <div class="stat">🌐 عربي — إنجليزي</div>
+</div>
+
+<!-- SEARCH -->
+<div class="search-wrap">
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="ابحث عن مصطلح بالعربي أو الإنجليزي..." oninput="doSearch(this.value)">
+    <span class="search-icon">🔍</span>
+  </div>
+</div>
+
+<!-- TABS -->
+<nav class="nav-tabs">
+  <button class="tab-btn active" data-section="all" onclick="filterSection('all', this)">🗂️ الكل</button>
+  <button class="tab-btn" data-section="1" onclick="filterSection('1', this)">🫀 القلب</button>
+  <button class="tab-btn" data-section="2" onclick="filterSection('2', this)">🫁 التنفسي</button>
+  <button class="tab-btn" data-section="3" onclick="filterSection('3', this)">🦷 الهضمي (تركيب)</button>
+  <button class="tab-btn" data-section="4" onclick="filterSection('4', this)">🤒 الهضمي (أمراض)</button>
+  <button class="tab-btn" data-section="5" onclick="filterSection('5', this)">🩸 تحاليل الدم</button>
+  <button class="tab-btn" data-section="6" onclick="filterSection('6', this)">💧 البولي</button>
+  <button class="tab-btn" data-section="7" onclick="filterSection('7', this)">⚗️ الغدد الصماء</button>
+</nav>
+
+<!-- CONTENT -->
+<main class="content">
+
+  <!-- Section 1 -->
+  <div class="med-section s1" data-section="1" id="sec1">
+    <div class="sec-header">
+      <div class="sec-icon">🫀</div>
+      <div>
+        <h2>جهاز القلب والأوعية الدموية</h2>
+        <div class="sub">Cardiovascular System</div>
+      </div>
+      <div class="sec-count">20 مصطلح</div>
+    </div>
+    <div class="terms-grid">
+      <div class="term-card"><div class="term-en">Aorta</div><div class="term-ar">الأبهر</div></div>
+      <div class="term-card"><div class="term-en">Artery</div><div class="term-ar">شريان</div></div>
+      <div class="term-card"><div class="term-en">Arteriole</div><div class="term-ar">شُرين</div></div>
+      <div class="term-card"><div class="term-en">Atrium</div><div class="term-ar">أذين</div></div>
+      <div class="term-card"><div class="term-en">Blood pressure</div><div class="term-ar">ضغط الدم</div></div>
+      <div class="term-card"><div class="term-en">Capillary</div><div class="term-ar">شعيرة دموية</div></div>
+      <div class="term-card"><div class="term-en">Heart</div><div class="term-ar">قلب</div></div>
+      <div class="term-card"><div class="term-en">Inferior vena cava</div><div class="term-ar">الوريد الأجوف السفلي</div></div>
+      <div class="term-card"><div class="term-en">Myocardium</div><div class="term-ar">عضل القلب</div></div>
+      <div class="term-card"><div class="term-en">Pericardium</div><div class="term-ar">التامور</div></div>
+      <div class="term-card"><div class="term-en">Pulse</div><div class="term-ar">نبض</div></div>
+      <div class="term-card"><div class="term-en">Sinoatrial (SA) node</div><div class="term-ar">عقدة جيبية أذينية</div></div>
+      <div class="term-card"><div class="term-en">Superior vena cava</div><div class="term-ar">الوريد الأجوف العلوي</div></div>
+      <div class="term-card"><div class="term-en">Systole</div><div class="term-ar">انقباض</div></div>
+      <div class="term-card"><div class="term-en">Tricuspid valve</div><div class="term-ar">الصمام الثلاثي الشرف</div></div>
+      <div class="term-card"><div class="term-en">Valve</div><div class="term-ar">صمام</div></div>
+      <div class="term-card"><div class="term-en">Vein</div><div class="term-ar">وريد</div></div>
+      <div class="term-card"><div class="term-en">Ventricle</div><div class="term-ar">بطين</div></div>
+      <div class="term-card"><div class="term-en">Venule</div><div class="term-ar">وُريد</div></div>
+      <div class="term-card"><div class="term-en">Vessel</div><div class="term-ar">وعاء دموي</div></div>
+    </div>
+  </div>
+
+  <!-- Section 2 -->
+  <div class="med-section s2" data-section="2" id="sec2">
+    <div class="sec-header">
+      <div class="sec-icon">🫁</div>
+      <div>
+        <h2>الجهاز التنفسي</h2>
+        <div class="sub">Respiratory System</div>
+      </div>
+      <div class="sec-count">21 مصطلح</div>
+    </div>
+    <div class="terms-grid">
+      <div class="term-card"><div class="term-en">Adenoids</div><div class="term-ar">اللحمية</div></div>
+      <div class="term-card"><div class="term-en">Alveolus</div><div class="term-ar">سنخ</div></div>
+      <div class="term-card"><div class="term-en">Bronchus</div><div class="term-ar">شعبة هوائية</div></div>
+      <div class="term-card"><div class="term-en">Carbon dioxide</div><div class="term-ar">ثاني أكسيد الكربون</div></div>
+      <div class="term-card"><div class="term-en">Diaphragm</div><div class="term-ar">الحجاب الحاجز</div></div>
+      <div class="term-card"><div class="term-en">Epiglottis</div><div class="term-ar">لسان المزمار</div></div>
+      <div class="term-card"><div class="term-en">Expiration</div><div class="term-ar">زفير</div></div>
+      <div class="term-card"><div class="term-en">Inspiration</div><div class="term-ar">شهيق</div></div>
+      <div class="term-card"><div class="term-en">Larynx</div><div class="term-ar">الحنجرة</div></div>
+      <div class="term-card"><div class="term-en">Lung</div><div class="term-ar">رئة</div></div>
+      <div class="term-card"><div class="term-en">Nasal septum</div><div class="term-ar">الحاجز الأنفي</div></div>
+      <div class="term-card"><div class="term-en">Oxygen</div><div class="term-ar">أكسجين</div></div>
+      <div class="term-card"><div class="term-en">Palatine tonsils</div><div class="term-ar">لوزتان حنكيتان</div></div>
+      <div class="term-card"><div class="term-en">Pharynx</div><div class="term-ar">بلعوم</div></div>
+      <div class="term-card"><div class="term-en">Phrenic nerve</div><div class="term-ar">عصب حجابي</div></div>
+      <div class="term-card"><div class="term-en">Pleura</div><div class="term-ar">غشاء الجنب</div></div>
+      <div class="term-card"><div class="term-en">Sinus</div><div class="term-ar">جيب</div></div>
+      <div class="term-card"><div class="term-en">Sputum</div><div class="term-ar">بلغم</div></div>
+      <div class="term-card"><div class="term-en">Surfactant</div><div class="term-ar">فاعل بالسطح</div></div>
+      <div class="term-card"><div class="term-en">Trachea</div><div class="term-ar">القصبة الهوائية</div></div>
+      <div class="term-card"><div class="term-en">Vocal cords</div><div class="term-ar">حبال صوتية</div></div>
+    </div>
+  </div>
+
+  <!-- Section 3 -->
+  <div class="med-section s3" data-section="3" id="sec3">
+    <div class="sec-header">
+      <div class="sec-icon">🦷</div>
+      <div>
+        <h2>الجهاز الهضمي — التركيب</h2>
+        <div class="sub">Digestive System Structure</div>
+      </div>
+      <div class="sec-count">18 مصطلح</div>
+    </div>
+    <div class="terms-grid">
+      <div class="term-card"><div class="term-en">Anus</div><div class="term-ar">الشرج</div></div>
+      <div class="term-card"><div class="term-en">Appendix</div><div class="term-ar">زائدة</div></div>
+      <div class="term-card"><div class="term-en">Bile</div><div class="term-ar">الصفراء</div></div>
+      <div class="term-card"><div class="term-en">Bile duct</div><div class="term-ar">قناة الصفراء</div></div>
+      <div class="term-card"><div class="term-en">Cecum</div><div class="term-ar">الأعور</div></div>
+      <div class="term-card"><div class="term-en">Colon</div><div class="term-ar">قولون</div></div>
+      <div class="term-card"><div class="term-en">Duodenum</div><div class="term-ar">الإثنا عشر</div></div>
+      <div class="term-card"><div class="term-en">Esophagus</div><div class="term-ar">المريء</div></div>
+      <div class="term-card"><div class="term-en">Gallbladder</div><div class="term-ar">المرارة</div></div>
+      <div class="term-card"><div class="term-en">Ileum</div><div class="term-ar">اللفائفي</div></div>
+      <div class="term-card"><div class="term-en">Intestines</div><div class="term-ar">أمعاء</div></div>
+      <div class="term-card"><div class="term-en">Jejunum</div><div class="term-ar">الصائم</div></div>
+      <div class="term-card"><div class="term-en">Liver</div><div class="term-ar">كبد</div></div>
+      <div class="term-card"><div class="term-en">Palate</div><div class="term-ar">حنك</div></div>
+      <div class="term-card"><div class="term-en">Pancreas</div><div class="term-ar">البنكرياس</div></div>
+      <div class="term-card"><div class="term-en">Rectum</div><div class="term-ar">المستقيم</div></div>
+      <div class="term-card"><div class="term-en">Saliva</div><div class="term-ar">لعاب</div></div>
+      <div class="term-card"><div class="term-en">Stomach</div><div class="term-ar">معدة</div></div>
+    </div>
+  </div>
+
+  <!-- Section 4 -->
+  <div class="med-section s4" data-section="4" id="sec4">
+    <div class="sec-header">
+      <div class="sec-icon">🤒</div>
+      <div>
+        <h2>أمراض الجهاز الهضمي</h2>
+        <div class="sub">Digestive System Diseases</div>
+      </div>
+      <div class="sec-count">22 مصطلح</div>
+    </div>
+    <div class="terms-grid">
+      <div class="term-card"><div class="term-en">Appendicitis</div><div class="term-ar">التهاب الزائدة</div></div>
+      <div class="term-card"><div class="term-en">Ascites</div><div class="term-ar">استسقاء</div></div>
+      <div class="term-card"><div class="term-en">Bilirubin</div><div class="term-ar">بيليروبين</div></div>
+      <div class="term-card"><div class="term-en">Cholecystitis</div><div class="term-ar">التهاب المرارة</div></div>
+      <div class="term-card"><div class="term-en">Cirrhosis</div><div class="term-ar">تليف</div></div>
+      <div class="term-card"><div class="term-en">Crohn disease</div><div class="term-ar">داء كرون</div></div>
+      <div class="term-card"><div class="term-en">Diarrhea</div><div class="term-ar">إسهال</div></div>
+      <div class="term-card"><div class="term-en">Diverticulitis</div><div class="term-ar">التهاب الرتوج</div></div>
+      <div class="term-card"><div class="term-en">Dysphagia</div><div class="term-ar">عسر البلع</div></div>
+      <div class="term-card"><div class="term-en">Emesis</div><div class="term-ar">قيء</div></div>
+      <div class="term-card"><div class="term-en">Fistula</div><div class="term-ar">ناسور</div></div>
+      <div class="term-card"><div class="term-en">Gastroenteritis</div><div class="term-ar">التهاب المعدة والأمعاء</div></div>
+      <div class="term-card"><div class="term-en">Hemorrhoids</div><div class="term-ar">بواسير</div></div>
+      <div class="term-card"><div class="term-en">Hepatitis</div><div class="term-ar">التهاب الكبد</div></div>
+      <div class="term-card"><div class="term-en">Hepatomegaly</div><div class="term-ar">تضخم الكبد</div></div>
+      <div class="term-card"><div class="term-en">Hernia</div><div class="term-ar">فتق</div></div>
+      <div class="term-card"><div class="term-en">Jaundice</div><div class="term-ar">مرض الصفراء (اليرقان)</div></div>
+      <div class="term-card"><div class="term-en">Nausea</div><div class="term-ar">غثيان</div></div>
+      <div class="term-card"><div class="term-en">Pancreatitis</div><div class="term-ar">التهاب البنكرياس</div></div>
+      <div class="term-card"><div class="term-en">Peptic ulcer</div><div class="term-ar">قرحة معوية</div></div>
+      <div class="term-card"><div class="term-en">Splenomegaly</div><div class="term-ar">تضخم الطحال</div></div>
+      <div class="term-card"><div class="term-en">Ulcerative colitis</div><div class="term-ar">التهاب القولون التقرحي</div></div>
+    </div>
+  </div>
+
+  <!-- Section 5 -->
+  <div class="med-section s5" data-section="5" id="sec5">
+    <div class="sec-header">
+      <div class="sec-icon">🩸</div>
+      <div>
+        <h2>اختبارات الدم الشائعة</h2>
+        <div class="sub">Blood Tests</div>
+      </div>
+      <div class="sec-count">11 مصطلح</div>
+    </div>
+    <div class="terms-grid">
+      <div class="term-card"><div class="term-en">RBC count</div><div class="term-ar">خلايا الدم الحمراء</div></div>
+      <div class="term-card"><div class="term-en">WBC count</div><div class="term-ar">خلايا الدم البيضاء</div></div>
+      <div class="term-card"><div class="term-en">Differential count</div><div class="term-ar">عد تفريقي</div></div>
+      <div class="term-card"><div class="term-en">Hematocrit (Hct)</div><div class="term-ar">الهيماتوكريت</div></div>
+      <div class="term-card"><div class="term-en">Packed cell volume (PCV)</div><div class="term-ar">حجم الخلايا المكدسة</div></div>
+      <div class="term-card"><div class="term-en">Hemoglobin (Hb)</div><div class="term-ar">الهيموغلوبين</div></div>
+      <div class="term-card"><div class="term-en">MCV</div><div class="term-ar">الحجم الكروي الوسطي</div></div>
+      <div class="term-card"><div class="term-en">MCH</div><div class="term-ar">هيموغلوبين الكرية الوسطي</div></div>
+      <div class="term-card"><div class="term-en">MCHC</div><div class="term-ar">تركيز هيموغلوبين الكرية الوسطي</div></div>
+      <div class="term-card"><div class="term-en">ESR</div><div class="term-ar">سرعة تثفل الخلايا الحمراء</div></div>
+      <div class="term-card"><div class="term-en">CBC</div><div class="term-ar">عد الدم الكامل</div></div>
+    </div>
+  </div>
+
+  <!-- Section 6 -->
+  <div class="med-section s6" data-section="6" id="sec6">
+    <div class="sec-header">
+      <div class="sec-icon">💧</div>
+      <div>
+        <h2>الجهاز البولي</h2>
+        <div class="sub">Urinary System</div>
+      </div>
+      <div class="sec-count">10 مصطلح</div>
+    </div>
+    <div class="terms-grid">
+      <div class="term-card"><div class="term-en">Kidney</div><div class="term-ar">كلية</div></div>
+      <div class="term-card"><div class="term-en">Micturition</div><div class="term-ar">تبول</div></div>
+      <div class="term-card"><div class="term-en">Nephron</div><div class="term-ar">كليون (نفرون)</div></div>
+      <div class="term-card"><div class="term-en">Renal cortex</div><div class="term-ar">قشرة الكلية</div></div>
+      <div class="term-card"><div class="term-en">Renal medulla</div><div class="term-ar">لب كلوي</div></div>
+      <div class="term-card"><div class="term-en">Renal pelvis</div><div class="term-ar">الحوض الكلوي</div></div>
+      <div class="term-card"><div class="term-en">Ureter</div><div class="term-ar">حالب</div></div>
+      <div class="term-card"><div class="term-en">Urethra</div><div class="term-ar">الإحليل</div></div>
+      <div class="term-card"><div class="term-en">Urinary bladder</div><div class="term-ar">المثانة</div></div>
+      <div class="term-card"><div class="term-en">Urination</div><div class="term-ar">تبول</div></div>
+    </div>
+  </div>
+
+  <!-- Section 7 -->
+  <div class="med-section s7" data-section="7" id="sec7">
+    <div class="sec-header">
+      <div class="sec-icon">⚗️</div>
+      <div>
+        <h2>جهاز الغدد الصماء</h2>
+        <div class="sub">Endocrine System</div>
+      </div>
+      <div class="sec-count">8 مصطلح</div>
+    </div>
+    <div class="terms-grid">
+      <div class="term-card"><div class="term-en">Adrenal gland</div><div class="term-ar">الغدة الكظرية</div></div>
+      <div class="term-card"><div class="term-en">Endocrine</div><div class="term-ar">صماء</div></div>
+      <div class="term-card"><div class="term-en">Hormone</div><div class="term-ar">هرمون</div></div>
+      <div class="term-card"><div class="term-en">Parathyroid gland</div><div class="term-ar">الغدة الجار درقية</div></div>
+      <div class="term-card"><div class="term-en">Pituitary gland</div><div class="term-ar">الغدة النخامية</div></div>
+      <div class="term-card"><div class="term-en">Receptor</div><div class="term-ar">مستقبل</div></div>
+      <div class="term-card"><div class="term-en">Steroid hormone</div><div class="term-ar">هرمون ستيرويدي</div></div>
+      <div class="term-card"><div class="term-en">Thyroid gland</div><div class="term-ar">الغدة الدرقية</div></div>
+    </div>
+  </div>
+
+  <div class="no-results" id="noResults">
+    <div style="font-size:3rem; margin-bottom:12px;">🔍</div>
+    <div style="font-size:1.1rem; font-weight:700; margin-bottom:6px;">مفيش نتائج</div>
+    <div>جرب تكتب بشكل تاني أو دور بالإنجليزي</div>
+  </div>
+
+</main>
+
+<footer>
+  <p>تم إعداد هذا الموقع التعليمي بواسطة <span>Mostafa Sallam</span> · <span>Nader Mohamed</span> · <span>Mennaalah Ismail</span></p>
+  <p style="margin-top:6px; font-size:0.76rem; color:#94a3b8;">© 2025 — المصطلحات الطبية</p>
+</footer>
+
+<script>
+  // Fade in on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.05 });
+  document.querySelectorAll('.med-section').forEach(s => observer.observe(s));
+
+  // Filter by section tab
+  let activeSection = 'all';
+
+  function filterSection(sec, btn) {
+    activeSection = sec;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    doSearch(document.getElementById('searchInput').value);
+  }
+
+  // Search
+  function doSearch(query) {
+    const q = query.trim().toLowerCase();
+    let totalVisible = 0;
+
+    document.querySelectorAll('.med-section').forEach(section => {
+      const secNum = section.dataset.section;
+      if (activeSection !== 'all' && secNum !== activeSection) {
+        section.classList.add('hidden');
+        return;
+      }
+
+      let visibleCount = 0;
+      section.querySelectorAll('.term-card').forEach(card => {
+        const en = card.querySelector('.term-en').textContent.toLowerCase();
+        const ar = card.querySelector('.term-ar').textContent;
+        const match = !q || en.includes(q) || ar.includes(q);
+        card.classList.toggle('hidden', !match);
+        if (match) visibleCount++;
+      });
+
+      section.classList.toggle('hidden', visibleCount === 0);
+      if (visibleCount > 0) totalVisible++;
+    });
+
+    document.getElementById('noResults').classList.toggle('show', totalVisible === 0);
+  }
+</script>
+</body>
+</html>
